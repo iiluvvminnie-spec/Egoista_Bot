@@ -31,16 +31,16 @@ const { chain } = lodash
 const PORT = process.env.PORT || process.env.SERVER_PORT || 3000
 let { say } = cfonts
 
-console.log(chalk.magentaBright('\n✿ Iniciando...'))
-say('✿ Shizuka-AI', {
+console.log(chalk.magentaBright('\n💜 Iniciando...'))
+say('💜 Egoista Bot', {
   font: 'simple',
   align: 'left',
-  gradient: ['blue', 'red']
+  gradient: ['magenta', 'purple']
 })
-say('✿ Powered By Carlos', {
+say('💜 Powered By Egoista', {
   font: 'console',
   align: 'center',
-  colors: ['blue', 'red']
+  colors: ['magenta', 'purple']
 })
 
 protoType()
@@ -108,9 +108,9 @@ opcion = '1'
 
 if (!methodCodeQR && !methodCode && !fs.existsSync(join(globalThis.sessions, 'creds.json'))) {
 do {
-opcion = await question(colors("✿ Seleccione una opción:\n") + qrOption("✿ 1. Con código QR\n") + textOption("✿ 2. Con código de texto de 8 dígitos\n--> "))
+opcion = await question(colors("💜 Seleccione una opción:\n") + qrOption("💜 1. Con código QR\n") + textOption("💜 2. Con código de texto de 8 dígitos\n--> "))
 if (!/^[1-2]$/.test(opcion)) {
-console.log(chalk.bold.redBright(`✿ No se permiten numeros que no sean 1 o 2, tampoco letras o símbolos especiales.`))
+console.log(chalk.bold.redBright(`💜 No se permiten numeros que no sean 1 o 2, tampoco letras o símbolos especiales.`))
 }
 } while (opcion !== '1' && opcion !== '2' || fs.existsSync(join(globalThis.sessions, 'creds.json')))
 }
@@ -169,7 +169,7 @@ addNumber = phoneNumber.replace(/\D/g, '')
 setTimeout(async () => {
 let codeBot = await conn.requestPairingCode(addNumber)
 codeBot = codeBot.match(/.{1,4}/g)?.join("-") || codeBot
-console.log(chalk.bold.blue(chalk.bgMagenta(`✦ CÓDIGO DEL BOT ✦`)), chalk.bold.blue(chalk.red(codeBot)))
+console.log(chalk.bold.blue(chalk.bgMagenta(`💜 CÓDIGO DEL BOT 💜`)), chalk.bold.blue(chalk.red(codeBot)))
 }, 3000)
 }
 }
@@ -178,7 +178,7 @@ console.log(chalk.bold.blue(chalk.bgMagenta(`✦ CÓDIGO DEL BOT ✦`)), chalk.b
 
 conn.isInit = false;
 conn.well = false;
-conn.logger.info(`[ ✦ ]  I N I C I A N D O\n`)
+conn.logger.info(`[ 💜 ]  I N I C I A N D O\n`)
 
 if (!opts['test']) {
 if (globalThis.db) setInterval(async () => {
@@ -255,7 +255,7 @@ return true
 };
 
 process.on('unhandledRejection', (reason) => {
-console.error("✿ Rechazo no manejado detectado:", reason);
+console.error("💜 Rechazo no manejado detectado:", reason);
 });
 
 const pluginFolder = globalThis.__dirname(join(__dirname, './plugins/index'))
@@ -386,7 +386,7 @@ clearPresences(subbot)
 }
 }
 
-console.log(chalk.gray(`✿ Limpieza completada: ${deleted} elementos eliminados.`))
+console.log(chalk.gray(`💜 Limpieza completada: ${deleted} elementos eliminados.`))
 }
 
 cleanBotData()
@@ -395,7 +395,7 @@ setInterval(cleanBotData, 30 * 60 * 1000)
 setInterval(async () => {
 if (stopped === 'close' || !conn || !conn?.user) return;
 const uptime = clockString(process.uptime() * 1000);
-await conn?.updateProfileStatus(`| ⚡ Uptime : ${uptime}`).catch(() => {})
+await conn?.updateProfileStatus(`| 💜 Uptime : ${uptime}`).catch(() => {})
 }, 60000);
 
 function clockString(ms) {
